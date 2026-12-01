@@ -144,11 +144,6 @@ def summarize_fiji_mask(
         "threshold": np.nan,
         "fiber_area_fraction": float(mask.mean()),
         "skeleton_samples": int(diam_um.size),
-        "qc_mean_diameter_um": float(np.mean(diam_um)) if diam_um.size else np.nan,
-        "qc_median_diameter_um": float(np.median(diam_um)) if diam_um.size else np.nan,
-        "qc_std_diameter_um": (
-            float(np.std(diam_um, ddof=1)) if diam_um.size > 1 else np.nan
-        ),
         "mask_path": str(mask_path),
     }
 

@@ -6,7 +6,7 @@ FROM ubuntu:22.04
 
 COPY --from=certificates /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
 
-ARG UBUNTU_MIRROR=https://mirrors.edge.kernel.org/ubuntu
+ARG UBUNTU_MIRROR=https://azure.archive.ubuntu.com/ubuntu
 ARG FIJI_URL=https://downloads.imagej.net/fiji/Life-Line/fiji-linux64-20170530.zip
 ARG FIJI_SHA256=c776f71da8f90afb2632094076773a150bf3af6a8aa0a1b8b2a740c0b640e801
 ARG DIAMETERJ_URL=https://imagej.net/imagej-wiki-static/images/6/65/DiameterJ_Fiji_-_1-018.zip

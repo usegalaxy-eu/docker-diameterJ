@@ -1,5 +1,12 @@
+# Supply trusted CA roots before the first APT request; the minimal Ubuntu
+# image does not include them. Keep TLS verification enabled for HTTPS mirrors.
+FROM buildpack-deps:jammy-curl AS certificates
+
 FROM ubuntu:22.04
 
+COPY --from=certificates /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
+
+ARG UBUNTU_MIRROR=https://mirrors.edge.kernel.org/ubuntu
 ARG FIJI_URL=https://downloads.imagej.net/fiji/Life-Line/fiji-linux64-20170530.zip
 ARG FIJI_SHA256=c776f71da8f90afb2632094076773a150bf3af6a8aa0a1b8b2a740c0b640e801
 ARG DIAMETERJ_URL=https://imagej.net/imagej-wiki-static/images/6/65/DiameterJ_Fiji_-_1-018.zip
@@ -20,7 +27,9 @@ RUN mkdir -p /tmp/.X11-unix \
 
 # Fiji's May-2017 ImageJ 1.51n build bundles its required Java 8 runtime. These
 # packages provide the native GUI libraries and a virtual X server.
-RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN sed -i -E "s#https?://(archive|security).ubuntu.com/ubuntu#${UBUNTU_MIRROR}#g" /etc/apt/sources.list \
+    && apt-get -o Acquire::Retries=3 -o APT::Update::Error-Mode=any update \
+    && apt-get -o Acquire::Retries=3 install -y --no-install-recommends \
         ca-certificates \
         curl \
         gosu \
